@@ -28,6 +28,7 @@
             slider_Threshold : 25, // Percentage of  dragX before go to next/prev slider
             slider_Speed : 1000,
             slider_Ease : 'cubic-bezier(0.5, 0, 0.5, 1)',  // see http://cubic-bezier.com/
+            slider_Stripes : 0, // black stripe transition on/off
             slider_Breakpoints : { // Kind of media queries ( can add more if you know how to do it :D and if you need )
                 default : {
                     height : 500 //  height on desktop
@@ -95,8 +96,15 @@
 
 	if(slider_Opts.slider_Ease=='fade'){
 
-		 $('head').append(
-		'<style>' + pbSlider.slider_Wrap + ' .o-slider.isAnimate{}</style>');
+		// Fade: the track jumps to the new slide with no movement, and the new slide fades in over the
+		// chosen speed (from the dark slider background). Neighbouring slides are not dimmed in this mode.
+		$('head').append(
+		'<style>' + pbSlider.slider_Wrap + '{background-color:#111 !important}' +
+		pbSlider.slider_Wrap + ' .o-slider--item{opacity:1}' +
+		pbSlider.slider_Wrap + ' .o-slider.isAnimate .o-slider--item{-webkit-animation:fwrsw-legacy-fade ' + slider_Opts.slider_Speed + 'ms ease both;animation:fwrsw-legacy-fade ' + slider_Opts.slider_Speed + 'ms ease both}' +
+		'@-webkit-keyframes fwrsw-legacy-fade{from{opacity:0}to{opacity:1}}@keyframes fwrsw-legacy-fade{from{opacity:0}to{opacity:1}}' +
+		'@media (prefers-reduced-motion: reduce){' + pbSlider.slider_Wrap + ' .o-slider.isAnimate .o-slider--item{-webkit-animation:none;animation:none}}' +
+		'</style>');
 
 	}
 	else{
@@ -124,6 +132,14 @@
             for( var i = 0; i < howMany; i++){
               $(pbSlider.slider_Wrap).find('.a-sliderBg__container').append('<div class="a-sliderBg"></div>');
 
+            }
+            // Black stripes: colour and timing are also set inline with !important, so theme and page-builder
+            // rules (Divi, for one) can never remove or retime them. Positions still come from the stylesheet.
+            if (slider_Opts.slider_Stripes) {
+                $(pbSlider.slider_Wrap).find('.a-sliderBg').each(function () {
+                    this.style.setProperty('background', 'rgba(0, 0, 0, 0.5)', 'important');
+                    this.style.setProperty('transition', 'transform 0.8s ease 0.4s', 'important');
+                });
             }
             //$('.a-sliderBg').css({'background-size': '100% 400%';})
 
@@ -290,6 +306,21 @@
 
             }
             $(pbSlider.slider_Draggable).addClass('isAnimate');
+            // Speed and easing are also set inline with !important, so theme and page-builder rules
+            // (Divi, for one) can never replace them.
+            var fwrswTrack = $(pbSlider.slider_Draggable).get(0);
+            if (fwrswTrack) {
+                if (slider_Opts.slider_Ease == 'fade') {
+                    var fwrswItem = $(pbSlider.slider_Wrap).find(pbSlider.slider_Item).eq(pbSlider.slider_Active).get(0);
+                    $(pbSlider.slider_Wrap).find(pbSlider.slider_Item).each(function () { this.style.removeProperty('animation'); });
+                    if (fwrswItem && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                        void fwrswItem.offsetWidth;
+                        fwrswItem.style.setProperty('animation', 'fwrsw-legacy-fade ' + slider_Opts.slider_Speed + 'ms ease both', 'important');
+                    }
+                } else {
+                    fwrswTrack.style.setProperty('transition', 'transform ' + slider_Opts.slider_Speed + 'ms ' + (slider_Opts.slider_Ease || 'ease'), 'important');
+                }
+            }
             var percentage = -(100 / pbSlider.slider_Count) * pbSlider.slider_Active;
             $(pbSlider.slider_Draggable).css({
                 'perspective': '1000px',
@@ -299,6 +330,11 @@
             clearTimeout(pbSlider.timer);
             pbSlider.timer = setTimeout(function() {
                 $(pbSlider.slider_Wrap).find(pbSlider.slider_Draggable).removeClass('isAnimate');
+                if (fwrswTrack) {
+                    // Dragging moves the track directly: keep it instant whatever the theme says.
+                    fwrswTrack.style.setProperty('transition', 'none', 'important');
+                }
+                $(pbSlider.slider_Wrap).find(pbSlider.slider_Item).each(function () { this.style.removeProperty('animation'); });
                 $(pbSlider.slider_Wrap).find(pbSlider.slider_Item).removeClass('isActive').removeClass('isMoving');
                 $(pbSlider.slider_Wrap).find(pbSlider.slider_Item + '[data-id=slide-' + pbSlider.slider_Active + ']').addClass('isActive');
                 $(pbSlider.slider_Wrap + ' .o-slider--item img').css('transform', 'translateX(0px )');

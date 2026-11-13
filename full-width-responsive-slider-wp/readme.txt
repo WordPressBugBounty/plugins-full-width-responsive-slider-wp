@@ -1,119 +1,183 @@
-=== Full Width Banner Slider Wp ===
-Contributors:nik00726
-Donate link:http://www.i13websolution.com/donate-wordpress_image_thumbnail.php
-Tags:banner slider,responsive slider,full width slider,responsive slideshow,header slider,header banner slider,full slider
-Requires at least:3.0
-Tested up to:7.0
-Version:1.1.11
-Stable tag:1.1.11
-License:GPLv2 or later
-License URI:http://www.gnu.org/licenses/gpl-2.0.html
+=== Full Width Slider – Responsive Hero, Banner & Image Slider ===
+Contributors: nik00726
+Tags: slider, full width slider, hero slider, banner slider, image slider
+Requires at least: 6.0
+Tested up to: 7.0
+Requires PHP: 7.0
+Stable tag: 1.2.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
+Fast full width slider for hero banners and header images. Gutenberg block, captions, swipe and autoplay. No jQuery, built for page speed.
 
 == Description ==
 
+**Full Width Slider** adds a fast, edge-to-edge **hero slider**, **banner slider** or **header image slider** to any page, post or theme template. Pick your images from the Media Library, set a height for desktop, tablet and phone, and drop the **Full Width Slider block** onto the page. It works with any theme, and with the shortcode in Elementor, Divi and other page builders.
 
-This is a beautiful responsive full-width slider plugin for WordPress blogs and sites. Admin can manage any number of images into the slider.
-Admin can add, edit and delete images from a full-width slider. Before adding the slider to the WordPress blog and site admin can preview a full-width slider. Admin can set the height of the slider. Your full-width slider will be ready within few min. Very easy and user-friendly full-width slider.
-
-
-**Live Demo  [Full Width Slider Plugin](http://blog.i13websolution.com/live-preview-full-width-slider-plugin/)**
-
-**Find Full Width Slider Pro Plugin(Unlimited sliders + More) at [WordPress Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/)**
-
-
-**Video  [WordPress Full Width Responsive Slider](https://www.youtube.com/watch?v=qnZqQAfV9NA)**
+**[Live Demo](https://blog.i13websolution.com/live-preview-full-width-slider-plugin/)** | **[Video Tutorial](https://www.youtube.com/watch?v=qnZqQAfV9NA)** | **[Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw)**
 
 https://www.youtube.com/watch?v=qnZqQAfV9NA
 
+= Why Full Width Slider? =
 
+* **Built for page speed.** Your hero slider is usually the largest thing on the page, so it decides how fast your site feels. The Modern engine needs no jQuery, loads the first image straight away with high priority and loads the other slides after the page. Slider heights are set in CSS, so the page never jumps while it loads.
+* **Looks right on every screen.** Separate heights for desktop, tablet and phone, smooth touch swipe and arrows that never cover your captions on phones.
+* **Ready in two minutes.** Click **Add 3 sample slides** to see the slider on your site straight away, then swap in your own images.
+* **Works everywhere.** Gutenberg block with Full width alignment, a shortcode for the classic editor and page builders, and a line of PHP for theme templates. Includes style fixes for the Divi theme and Divi Builder.
 
-**Please rate this plugin if you find it useful**
+= Features =
 
+* **Gutenberg block** with Wide and Full width alignment
+* **Shortcode** for the classic editor, Elementor, Divi, other page builders and theme files
+* **Fast Modern engine**: no jQuery, first slide loads immediately, other slides load after the page, responsive images (srcset) where available
+* **Slide or fade** transitions with adjustable speed and easing
+* **Endless loop** in both directions
+* **Touch swipe and mouse drag**, with a peek of the next slide while dragging
+* **Autoplay** that pauses on hover, on keyboard focus, when the slider is scrolled out of view and when the browser tab is hidden
+* **Title and description captions** on each slide
+* **Clickable slides**: give any slide a link, optionally opening in a new tab
+* **Stylish pager** with an autoplay countdown and a thumbnail preview on hover
+* **Optional black stripe transition**
+* **Separate heights** for desktop, tablet and phone
+* **One-click sample slides**
+* **Accessible**: keyboard arrows, labelled buttons, screen-reader slide announcements, respects "reduce motion"
+* **Mass Add** many images at once from the Media Library
+* Preview the slider in the admin before publishing
+* Role capabilities, so you can decide who can manage the slider
+* JPG, PNG, GIF and WebP images
+* Translation ready
+* No third-party ads in your dashboard
 
-**=Features=**
+= Great for =
 
+* **Homepage hero sliders** with your best photos and a short message
+* **Header sliders** at the top of every page through your theme template
+* **Banner sliders** for offers, events and announcements
+* **WooCommerce shop banners**, landing pages and portfolios
 
-1. Add any number of images to slider.
+= Upgrade to Full Width Slider Pro =
 
-2. full width slider is responsive
+Need a different hero on every page, or slides that sell? **[Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw)** adds:
 
-3. Edit image.
+* **Unlimited sliders**, each with its own images and settings
+* **Call-to-action button** on any slide, with your own text, link and colours
+* **Caption design**: 9 positions (each slide can override), boxed, gradient overlay or plain-text styles, text sizes and colours
+* **Separate phone image** per slide, so mobile visitors get a crop made for their screen
+* **Drag-and-drop slide order**, or random order on every visit
+* **Build everything in the block**: create sliders, add, edit, reorder and remove images without leaving the editor
+* **Elementor widget** and **Divi 4 and Divi 5 modules**
+* **Arrows on phones** setting: bottom corners, middle of the sides, or hidden
+* **WordPress Multisite** support
+* One-time payment, no yearly fee. Your existing slider is imported automatically.
 
-4. Preview your slider before use it.
-
-6. full width slider installation into theme is simple just add shortcode to theme or pages/posts.
-
-7. changes to height of slider are easy.
-
-8. Changes to slider speed is easy.
-
-9. WordPress capebilities feature.
-
-
-**=Pro Version Features=**
-
-1. Unlimited Sliders.
-
-2. Add Custom Button into slider image.
-
-3. Sort by Random images.
-
-4. Sort by sorting order.
-
-5. Responsive Admin Layout.
-
-6. No advertisements.
-
-7. WordPress capebilities feature
-
-
-
-[Get Support](http://www.i13websolution.com/contacts)
-
+**[See Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw)**
 
 == Installation ==
 
-This plugin is easy to install like other plug-ins of Wordpress as you need to just follow the below mentioned steps:
+1. In your WordPress admin go to **Plugins → Add New**, search for "Full Width Slider" and click **Install Now**, then **Activate**.
+2. Go to **Full Width Slider → Manage Images** and click **Add New** or **Mass Add** to choose images, or **Add 3 sample slides** to try it first.
+3. Go to **Full Width Slider → Slider Settings** to set heights, transition, autoplay and navigation.
+4. Add the slider to a page:
+   * **Block editor:** add the **Full Width Slider** block and set its alignment to **Full width**.
+   * **Classic editor / page builders:** paste the shortcode `[fwrsw_print_responsive_full_width_slider_wp]`
+   * **Theme template (PHP):** add the line below where the slider should appear.
 
-1. upload full-width-responsive-slider-wp folder to wp-Content/plugins folder.
+`<?php echo do_shortcode( '[fwrsw_print_responsive_full_width_slider_wp]' ); ?>`
 
-2. Activate the plugin from Dashboard / Plugins window.
+== Frequently Asked Questions ==
 
-4. Now Plugin is Activated, Go to the Usage section to see how to use wordpress full slider.
+= Is Full Width Slider free? =
 
+Yes. The free version gives you one full-featured slider with the fast Modern engine, captions, clickable slides, swipe, autoplay and the Gutenberg block. [Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw) adds unlimited sliders, call-to-action buttons, caption design, phone images and Elementor and Divi modules.
 
-### Usage ###
+= How do I make the slider go edge to edge? =
 
-1.Use of wordpress responsive full slider is easy after activating plugin go to full Width Slider.
+In the block editor, select the Full Width Slider block and choose **Full width** in the alignment toolbar. Your theme must support wide and full alignment (most block themes do). With the shortcode, place it in a full-width section or full-width page template of your theme or page builder.
 
-2.You can manage images by Manage images menu.
+= Does it work with Elementor, Divi and other page builders? =
 
-3.You can set settings for this plugin using Slider Settings menu.
+Yes. Paste the shortcode into a shortcode or text module, ideally in a full-width section. The slider includes style fixes for the Divi theme and Divi Builder. [Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw) adds a native Elementor widget and Divi 4 and Divi 5 modules where you pick the slider from a list.
 
-4.You can add this full width slider to your wordpress page/post by adding this shortcode to [fwrsw_print_responsive_full_width_slider_wp]
+= Will it slow down my site? =
 
-OR you can add this to your theme by adding this code echo do_shortcode('[fwrsw_print_responsive_full_width_slider_wp]'); to your theme
+No. The Modern engine needs no jQuery, loads only the first image straight away and loads the other slides after the page has finished loading. Heights are set in CSS, so the page does not shift while the slider loads.
 
+= Can a slide link to another page? =
+
+Yes. When adding or editing an image, fill in **Slide Link**. Visitors can click anywhere on that slide to go there. Tick **Open in a new tab** if you want. Dragging or swiping the slider never triggers the link by accident.
+
+= Can I add a button to a slide? =
+
+Call-to-action buttons, with your own text, link and colours, are part of [Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw). In the free version you can make the whole slide clickable with a slide link.
+
+= What image size should I use? =
+
+Use wide images of at least 1920px wide (2560px for very large screens). Images are cropped to fill the slider, so keep the important part of the image near the centre.
+
+= What is the difference between the Modern and Legacy engine? =
+
+Modern is the new, faster engine and the default for new installs. Legacy is the original jQuery engine. Sites that updated from version 1.1.x stay on Legacy so nothing changes until you switch in **Slider Settings → Slider Engine**.
+
+= How do I turn off the black stripe transition? =
+
+Set **Show Black Stripe Transition** to **No** in Slider Settings. It works the same in both engines.
+
+= Can I have a different slider on different pages? =
+
+The free version has one slider. [Full Width Slider Pro](https://www.i13websolution.com/product/wordpress-full-width-slider-plugin-pro/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=fwrsw) adds unlimited sliders, each with its own images and settings, and imports your existing slider automatically.
+
+= The slider is lower on the page. Should the first image still load first? =
+
+No. Select the block and turn on **Slider is below the fold** in the block settings. With the shortcode, use `[fwrsw_print_responsive_full_width_slider_wp lazy_first="1"]`.
+
+= Copying the PHP code into my theme gives an "unexpected end" error. =
+
+Make sure the quotes are straight quotes (`'`), not curly quotes (`‘ ’`). Some websites and editors convert them automatically. Copy the code from **Full Width Slider → Preview Slider** in your admin to be safe.
+
+= My changes don't show on the site. =
+
+Clear your caching plugin and any CDN or server cache after updating the plugin or changing settings. On Divi, also clear Divi's static CSS cache (**Divi → Theme Options → Builder → Advanced**).
 
 == Screenshots ==
 
-1. slider Settings
-2. Manage Images
-3. Preview Slider
-4. view on Front-end
-5. Responsive view on Front-end
-6. Pro Version Manage Sliders
-7. Pro Version Front-end view
-8. Pro Version Responsive view
-
-
-== License ==
-
-This plugin is free for everyone! Since it's released under the GPL, you can use it free of charge on your personal or commercial blog. But you can make some donations if you realy find it useful.
-
+1. Slider settings
+2. Manage images
+3. Preview slider
+4. Pro version: Manage Sliders
+5. Slider on Front-end
+6. Pro version: Block Editor SLider manage
+7. Pro version: Divi module
+8. Pro version: Elementor module
 
 == Changelog ==
+
+= 1.2.0 =
+
+* New: Modern slider engine with no jQuery. The first slide loads immediately with high priority, the other slides load after the page, and responsive images (srcset) are used where available.
+* New: Full Width Slider block for the block editor, with Wide and Full alignment.
+* New: Endless loop in both directions, smooth touch swipe and mouse drag with snap-back.
+* New: Autoplay pauses on hover, on keyboard focus, when off screen and when the browser tab is hidden.
+* New: Keyboard navigation, accessible arrows and dots, screen-reader labels and "reduce motion" support.
+* New: Per-slide link with optional new tab. Works in both engines; swiping never triggers it by accident.
+* New: Redesigned pager with a frosted pill style; with Auto Slide on, the active item fills up as a countdown to the next slide.
+* New: Thumbnail preview when hovering the pager, and the black stripe transition, now work with the Modern engine too.
+* New: "Add 3 sample slides" button on an empty slider and a short getting-started notice after activation.
+* New: Slider Engine setting. New installs use Modern; existing sites stay on Legacy until you switch.
+* New: "lazy_first" shortcode option and block setting for sliders placed below the fold.
+* Improved: Divi compatibility: captions, pager, arrows, transition easing and the black stripes keep their own look and timing on the Divi theme and Divi Builder.
+* Improved: Transition speed and easing can no longer be overridden by theme or page-builder styles (both engines).
+* Improved: Slider heights are set in CSS so the page no longer shifts while the slider loads.
+* Improved: On phones the arrows sit in the bottom corners next to the pager, so they never cover the caption.
+* Improved: Settings page grouped into sections with help text for every option.
+* Improved: Black stripe transition is now off by default for new installs.
+* Improved: Cleaner admin screens with a new header and menu icon; removed third-party ads, Facebook widget and donate button.
+* Improved: Plugin files carry a version, so browsers load the new files after an update instead of a cached copy.
+* Fixed: Legacy engine "fade" transition jumped straight to the next slide; it now fades the new slide in.
+* Fixed: Mass Add and the single Add Image picker skipped JPG images.
+* Fixed: Editing a slide added with Mass Add asked for an image again; saving a slide now keeps its image unless you pick a new one.
+* Fixed: Mass Add could fail on MySQL strict mode.
+* Fixed: PHP theme code in the readme used curly quotes that caused a PHP error when copied.
+
 
 = 1.1.11 =
 
@@ -192,27 +256,8 @@ This plugin is free for everyone! Since it's released under the GPL, you can use
 * Stable 1.0 first release
 
 
-== Upgrade notice ==
+== Upgrade Notice ==
 
-= 1.1.3 =
+= 1.2.0 =
 
-* If you found problem, Please clear your WordPress cache (If any cache plugin installed).
-
-
-= 1.1.2 =
-
-* As there is js changes, Please clear your WordPress cache (If any cache plugin installed).
-
-= 1.1 =
-
-* As there is css and js changes. Please clear your WordPress cache.
-
-= 1.0 =
-* Stable 1.0 first release
-
-
-== Frequently asked questions ==
-
-1.How to use ?
-
-For More info use readme installation and usage notes.
+New fast Modern engine and a Gutenberg block. Existing sliders keep the Legacy look until you switch in Slider Settings. Clear your cache after updating.
