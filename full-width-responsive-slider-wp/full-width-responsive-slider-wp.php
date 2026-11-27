@@ -5,7 +5,7 @@
  * Author URI: https://www.i13websolution.com
  * Description: Fast, responsive full-width hero and banner slider with captions, swipe, autoplay and a Gutenberg block.
  * Author: I Thirteen Web Solution
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.0
  * Requires PHP: 7.1
  * Text Domain: full-width-responsive-slider-wp
@@ -35,7 +35,7 @@ if ( function_exists( 'fwrsw_print_responsive_full_width_slider_wp_func' ) || in
 }
 unset( $fwrsw_pro_basename, $fwrsw_network );
 
-define( 'FWRSW_VERSION', '1.2.0' );
+define( 'FWRSW_VERSION', '1.2.1' );
 define( 'FWRSW_FILE', __FILE__ );
 define( 'FWRSW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FWRSW_URL', plugin_dir_url( __FILE__ ) );

@@ -4,7 +4,7 @@ Tags: slider, full width slider, hero slider, banner slider, image slider
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,10 @@ Clear your caching plugin and any CDN or server cache after updating the plugin 
 8. Pro version: Elementor module
 
 == Changelog ==
+
+= 1.2.1 =
+
+* Security fix: Resolved unauthenticated Stored Cross-Site Scripting (XSS) via the render_block / content cleanup filter (reported via Patchstack). The filter now only processes the plugin's own output (signed with a per-request random marker), never touches comment blocks, and no longer decodes HTML entities inside already-escaped markup. All users should update immediately.
 
 = 1.2.0 =
 
