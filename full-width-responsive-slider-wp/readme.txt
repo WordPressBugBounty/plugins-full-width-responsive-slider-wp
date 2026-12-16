@@ -2,9 +2,9 @@
 Contributors: nik00726
 Tags: slider, full width slider, hero slider, banner slider, image slider
 Requires at least: 6.0
-Tested up to: 7.0
-Requires PHP: 7.0
-Stable tag: 1.2.1
+Tested up to: 7.3
+Requires PHP: 7.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,9 +151,24 @@ Clear your caching plugin and any CDN or server cache after updating the plugin 
 
 == Changelog ==
 
+= 1.2.2 =
+
+* Security hardening: All admin output is now escaped (esc_html, esc_attr, esc_url, esc_js, esc_textarea), including translated strings, notices, links and the slide edit form.
+
+* Security fix: Resolved an unauthenticated Stored Cross-Site Scripting (XSS) issue.
+* Security hardening: Every database query on the slides table now uses $wpdb->prepare() or $wpdb->delete(); search uses esc_like(), and sorting accepts only id, title or date in ascending or descending order.
+* Security hardening: All request data is checked with isset() and unslashed before sanitizing; the Mass Add request checks its nonce before reading any input.
+* Improved: Image deletion uses wp_delete_file(), remote images are downloaded with wp_safe_remote_get(), and dates use current_time().
+* Improved: All scripts and styles have version numbers, so browsers load the latest files after updates.
+* Improved: Admin redirects and the plugin-page check no longer use raw $_SERVER values.
+* Improved: Text in the slide edit form shows quotes and apostrophes correctly instead of HTML entities.
+* Tweak: Function names now use the plugin prefix (fwrsw_).
+* Tweak: Translations load automatically from WordPress.org.
+* Tweak: Added License header, matched "Requires PHP" (7.1) between the readme and plugin header, tested up to WordPress 7.2.
+
 = 1.2.1 =
 
-* Security fix: Resolved unauthenticated Stored Cross-Site Scripting (XSS) via the render_block / content cleanup filter (reported via Patchstack). The filter now only processes the plugin's own output (signed with a per-request random marker), never touches comment blocks, and no longer decodes HTML entities inside already-escaped markup. All users should update immediately.
+* Security fix: Resolved an unauthenticated Stored Cross-Site Scripting (XSS) issue (CVE-2026-136527, reported by Kuba via Wordfence) in the content cleanup filter. The filter now only processes the plugin's own output (signed with a per-request random marker), never touches comment blocks, and no longer decodes HTML entities inside already-escaped markup. All users should update immediately.
 
 = 1.2.0 =
 
@@ -261,6 +276,14 @@ Clear your caching plugin and any CDN or server cache after updating the plugin 
 
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+
+Security hardening across the admin screens (escaping, prepared queries, input checks). Recommended for all users.
+
+= 1.2.1 =
+
+Security fix for a Stored Cross-Site Scripting issue. Update immediately.
 
 = 1.2.0 =
 

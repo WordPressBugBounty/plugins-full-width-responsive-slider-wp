@@ -16,11 +16,11 @@ define( 'FWRSW_REVIEW_URL', 'https://wordpress.org/support/plugin/full-width-res
 
 function fwrsw_slide_count() {
 	global $wpdb;
-	return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}e_fw_slider" );
+	return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}e_fw_slider" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin's own table.
 }
 
 function fwrsw_is_plugin_screen() {
-	$page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	return 0 === strpos( $page, 'responsive_full_width_slider_wp' );
 }
 
@@ -90,7 +90,7 @@ function fwrsw_handle_add_samples() {
 		if ( ! file_exists( $src ) || ! @copy( $src, $dir . '/' . $name ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 			continue;
 		}
-		$ok = $wpdb->insert(
+		$ok = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin's own table.
 			$wpdb->prefix . 'e_fw_slider',
 			array(
 				'title'             => $text[0],

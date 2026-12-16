@@ -91,17 +91,20 @@ function fwrsw_maybe_upgrade_schema() {
 	global $wpdb;
 	$table = $wpdb->prefix . 'e_fw_slider';
 
+	// One-time schema upgrade of the plugin's own table (runs once, guarded by the fwrsw_schema option).
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
-		$cols = $wpdb->get_col( "SHOW COLUMNS FROM `{$table}`", 0 );
+		$cols = $wpdb->get_col( "SHOW COLUMNS FROM `{$wpdb->prefix}e_fw_slider`", 0 );
 		if ( ! in_array( 'link_url', $cols, true ) ) {
-			$wpdb->query( "ALTER TABLE `{$table}` ADD COLUMN `link_url` varchar(500) NOT NULL DEFAULT ''" );
+			$wpdb->query( "ALTER TABLE `{$wpdb->prefix}e_fw_slider` ADD COLUMN `link_url` varchar(500) NOT NULL DEFAULT ''" );
 		}
 		if ( ! in_array( 'link_new_tab', $cols, true ) ) {
-			$wpdb->query( "ALTER TABLE `{$table}` ADD COLUMN `link_new_tab` tinyint(1) NOT NULL DEFAULT 0" );
+			$wpdb->query( "ALTER TABLE `{$wpdb->prefix}e_fw_slider` ADD COLUMN `link_new_tab` tinyint(1) NOT NULL DEFAULT 0" );
 		}
 		// Mass Add used to omit this column; give it a default so inserts never fail on strict MySQL.
-		$wpdb->query( "ALTER TABLE `{$table}` MODIFY `HdnMediaSelection` varchar(300) NOT NULL DEFAULT ''" );
+		$wpdb->query( "ALTER TABLE `{$wpdb->prefix}e_fw_slider` MODIFY `HdnMediaSelection` varchar(300) NOT NULL DEFAULT ''" );
 	}
+	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 
 	update_option( 'fwrsw_schema', 2 );
 }
@@ -116,10 +119,10 @@ function fwrsw_save_slide_link( $id ) {
 	}
 	global $wpdb;
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce checked by the caller (check_admin_referer).
-	$url     = isset( $_POST['fwrsw_link_url'] ) ? esc_url_raw( trim( wp_unslash( $_POST['fwrsw_link_url'] ) ) ) : '';
+	$url     = isset( $_POST['fwrsw_link_url'] ) ? esc_url_raw( trim( sanitize_text_field( wp_unslash( $_POST['fwrsw_link_url'] ) ) ) ) : '';
 	$new_tab = ! empty( $_POST['fwrsw_link_new_tab'] ) ? 1 : 0;
 	// phpcs:enable
-	$wpdb->update(
+	$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin's own table.
 		$wpdb->prefix . 'e_fw_slider',
 		array(
 			'link_url'     => $url,
@@ -153,7 +156,7 @@ function fwrsw_get_slides() {
 		return $rows;
 	}
 	global $wpdb;
-	$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}e_fw_slider ORDER BY createdon DESC", ARRAY_A );
+	$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}e_fw_slider ORDER BY createdon DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin's own table; cached per request in a static.
 	if ( ! is_array( $rows ) ) {
 		$rows = array();
 	}
